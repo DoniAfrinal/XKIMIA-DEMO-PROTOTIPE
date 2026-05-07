@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Virtual Lab Kimia</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 20px;
+    }
+
+    .beaker {
+      width: 150px;
+      height: 200px;
+      margin: 20px auto;
+      border: 3px solid #333;
+      border-radius: 10px;
+      background: lightblue;
+      transition: 0.5s;
+    }
+
+    .box {
+      background: white;
+      padding: 15px;
+      margin: 10px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    input {
+      width: 90%;
+    }
+
+    h2 {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🧪 Virtual Lab Kimia (pH Simulator)</h1>
+
+<div class="beaker" id="beaker"></div>
+
+<div class="box">
+  <p>Asam (HCl): <span id="acidVal">50</span> ml</p>
+  <input type="range" min="0" max="100" value="50" id="acid">
+</div>
+
+<div class="box">
+  <p>Basa (NaOH): <span id="baseVal">50</span> ml</p>
+  <input type="range" min="0" max="100" value="50" id="base">
+</div>
+
+<h2 id="phText">pH: 7.0</h2>
+
+<script>
+let acid = document.getElementById("acid");
+let base = document.getElementById("base");
+
+let acidVal = document.getElementById("acidVal");
+let baseVal = document.getElementById("baseVal");
+let phText = document.getElementById("phText");
+let beaker = document.getElementById("beaker");
+
+function update() {
+  let a = parseInt(acid.value);
+  let b = parseInt(base.value);
+
+  acidVal.innerText = a;
+  baseVal.innerText = b;
+
+  // simulasi pH sederhana
+  let ph = 7 + (b - a) / 15;
+  ph = Math.max(0, Math.min(14, ph));
+
+  phText.innerText = "pH: " + ph.toFixed(1);
+
+  // warna indikator
+  if (ph < 7) {
+    beaker.style.background = "red";   // asam
+  } else if (ph > 7) {
+    beaker.style.background = "blue";  // basa
+  } else {
+    beaker.style.background = "green"; // netral
+  }
+}
+
+acid.oninput = update;
+base.oninput = update;
+
+update();
+</script>
+
+</body>
+</html>
